@@ -1,0 +1,255 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #0f172a, #020617);
+    color:#ffffff;
+    transition: 0.5s;
+}
+
+body.light{
+    background:#f1f5f9;
+    color:#111111;
+}
+
+.theme-btn{
+    position:fixed;
+    top:25px;
+    right:32px;
+    padding:8px;
+    background:#111111;
+    color:#000;
+    border:none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    z-index:999;
+}
+
+.app{
+    display: flex;
+    justify-content: center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:430px;
+    background:rgba(15, 23, 42, 0.85);
+    border-radius: 20px;
+    padding:22px;
+    backdrop-filter: blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+body.light .card{
+    background: rgba(255,255,255,0.85);
+    border-color: rgba(0,0,0,0.08);
+}
+
+.card-header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.app-title{
+    font-size:1.6rem;
+    font-weight: 600;
+}
+
+.app-subtitle {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+.search{
+    display: flex;
+    gap:10px;
+    position: relative;  
+}
+
+.search input{
+    flex:1;
+    padding:12px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+    background: rgba(255,255,255,0.22);
+    color:#ffffff;
+}
+
+body.light .search input{
+    background: rgba(0,0,0,0.12);
+    color:#000;
+}
+
+.search button{
+    width:50px;
+    height:50px;
+    border-radius: 50%;
+    border:none;
+    background: #38bdf8;
+    cursor:pointer;
+}
+
+.history-list{
+    width:100%;
+    margin-top:12px;
+    background: rgba(255,255,255,0.1);
+    padding:10px;
+    border-radius: 12px;
+    list-style: none;
+    display:none;
+}
+
+.history-list li{
+    padding:10px 14px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    cursor:pointer
+}
+
+.history-list li:last-child {
+    border-bottom: none;
+}
+
+.unit-toggle{
+    display: flex;
+    justify-content:center ;
+    gap:8px;
+    margin:12px 0;
+}
+
+.unit-toggle button{
+    padding:6px 15px;
+    border-radius: 20px;
+    border:1px solid #38bdf8;
+    background: transparent;
+    color:#38bdf8;
+    transition: 0.3s;
+}
+
+.unit-toggle button.active{
+    background: #38bdf8;
+    color:#000;
+}
+
+.error{
+    display: none;
+    background: rgba(255,0,0,0.15);
+    padding:10px;
+    border-radius: 10px;
+    margin-top:10px;
+    color:#ff3b3b;
+}
+
+.loader{
+    width:28px;
+    height:28px;
+    border:4px solid rgba(255,255,255,0.4);
+    border-top-color:#38bdf8;
+    margin:15px auto;
+    border-radius: 50%;
+    animation:spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    100%{transform:rotate(360deg)}
+    
+}
+
+.weather{
+    display: none;
+    text-align: center;
+    margin-top:12px;
+}
+
+.weather-icon{
+    width:130px;
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50%{transform: translateY(-10px);}
+    
+}
+
+.city{
+    font-size: 1.4rem;
+    margin-top: 8px;
+}
+
+.temp{
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.weather-desc{
+  font-size: 0.95rem;
+  opacity: 0.9;
+  text-transform: capitalize;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.details .col {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.details img {
+  width: 32px;
+}
+
+.forecast{
+    margin-top: 25px;
+}
+
+.forecast h3{
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.forecast-card{
+    display: flex;
+    justify-content: space-evenly;
+    gap:5px;
+    
+}
+
+.forecast-card {
+  display: flex;
+  gap:1rem;
+  width: 50%;
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.forecast-card img {
+  width: 30px;
+}
+
+@media (max-width: 480px) {
+  .forecast-cards {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .forecast-card {
+    width: 47%;
+  }
+}

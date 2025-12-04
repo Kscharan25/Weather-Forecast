@@ -1,16 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Forecast</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Weather App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="search">
-        <input type="text"  placeholder="Enter City Name" name="" id="" spellcheck="false">
-        <button><img src="./images/search.png" alt="search button"></button>
+  <button id="themeToggle" class="theme-btn">🌙</button>
+
+  <div class="app">
+    <div class="card">
+      <header class="card-header">
+        <h1 class="app-title">Weather Forecast</h1>
+        <p class="app-subtitle">Get real-time weather for any city</p>
+      </header>
+
+      <div class="search">
+        <input type="text" placeholder="Search city..." spellcheck="false">
+        <button><i class="material-icons">search</i> </button>
+      </div>
+
+      <ul class="history-list"></ul>
+
+      <div class="unit-toggle">
+        <button id="celsiusBtn" class="active">°C</button>
+        <button id="fahrenheitBtn">°F</button>
+      </div>
+
+      <div class="error">
+        <p>City not found. Try again.</p>
+      </div>
+
+      <div class="loader"></div>
+
+      <div class="weather">
+        <img src="./images/clear.png" class="weather-icon">
+        <h2 class="city">City</h2>
+        <h1 class="temp">0°C</h1>
+        <p class="weather-desc"></p>
+
+        <div class="details">
+          <div class="col">
+            <img src="./images/humidity.png">
+            <div>
+              <p class="humidity">0%</p>
+              <p>Humidity</p>
+            </div>
+          </div>
+          <div class="col">
+            <img src="./images/wind.png">
+            <div>
+              <p class="wind">0 km/h</p>
+              <p>Wind Speed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="forecast">
+        <h3>5-Day Forecast</h3>
+        <div class="forecast-cards"></div>
+      </div>
+
     </div>
-    
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
