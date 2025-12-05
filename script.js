@@ -1,4 +1,3 @@
-// OPENWEATHER API
 const apiKey = "28af84ab326b0902864970875564e7dc";
 const currentWeatherAPI = "https://api.openweathermap.org/data/2.5/weather?";
 const forecastAPI = "https://api.openweathermap.org/data/2.5/forecast?";
@@ -13,19 +12,16 @@ const wind = document.querySelector(".wind");
 const weatherDesc = document.querySelector(".weather-desc");
 const weatherIcon = document.querySelector(".weather-icon");
 const weatherSection = document.querySelector(".weather");
-
 const loader = document.querySelector(".loader");
 const errorBox = document.querySelector(".error");
 const forecastContainer = document.querySelector(".forecast-cards");
-
 const historyList = document.querySelector(".history-list");
 const themeToggle = document.getElementById("themeToggle");
 
-// CELSIUS / FAHRENHEIT
+//celsius/fahreinheit
 let currentUnit = "metric";
 
-// MAIN WEATHER FUNCTION
-
+//fetch weather details
 async function getWeather(city) {
     if (!city) return;
     showLoader();
@@ -49,14 +45,14 @@ async function getWeather(city) {
 }
 
 
-// UPDATE WEATHER UI
+//update weather UI
 function updateWeatherUI(data) {
     hideError();
     weatherSection.style.display = "block";
 
     cityName.textContent = data.name;
 
-    // SMOOTH TEMP TRANSITION
+    //temp transition
     temperature.style.opacity = "0";
     setTimeout(() => {
         temperature.textContent =
@@ -84,7 +80,7 @@ function updateWeatherUI(data) {
 }
 
 
-// FORECAST
+//weather forecast
 async function getForecast(city) {
     const response = await fetch(
         `${forecastAPI}q=${city}&units=${currentUnit}&appid=${apiKey}`
@@ -108,7 +104,7 @@ async function getForecast(city) {
     });
 }
 
-// SEARCH HISTORY
+//search history
 function saveSearch(city) {
     let history = JSON.parse(localStorage.getItem("weather-history")) || [];
 
@@ -147,7 +143,7 @@ function showHistoryMatches(value) {
 }
 
 
-// LOADER + ERROR
+//loader&error message
 function showLoader() {
     loader.style.display = "block";
     weatherSection.style.display = "none";
@@ -169,7 +165,6 @@ function hideError() {
 }
 
 
-// EVENTS
 
 // Search button
 searchBtn.addEventListener("click", () => {
